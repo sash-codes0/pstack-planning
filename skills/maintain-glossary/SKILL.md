@@ -1,9 +1,10 @@
 ---
-name: domain-modeling
+name: maintain-glossary
 description: Create and maintain GLOSSARY.md for settled product and business terms. Use when terminology is ambiguous, disputed, or changed.
+disable-model-invocation: true
 ---
 
-# Domain Modeling
+# Maintain Glossary
 
 Use this skill when a term's meaning affects product behavior or when people use different words for the same domain concept. Reading an existing glossary for vocabulary does not require this skill. This skill maintains terminology, not ADRs, product specs, or execution plans.
 

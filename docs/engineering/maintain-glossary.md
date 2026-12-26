@@ -1,14 +1,14 @@
-# Domain modeling
+# Maintain Glossary
 
 ## What it does
 
-`domain-modeling` creates `GLOSSARY.md` when the first product or business term is agreed. It maintains the file as later discussions clarify or replace terms. It challenges ambiguous words against accepted decisions, code, and existing definitions before writing.
+`maintain-glossary` creates `GLOSSARY.md` when the first product or business term is agreed. It maintains the file as later discussions clarify or replace terms. It challenges ambiguous words against accepted decisions, code, and existing definitions before writing.
 
 The glossary holds definitions and rejected synonyms. Product decisions stay in the tracker. pstack-codex owns architecture and program design. This adaptation leaves out upstream `domain-modeling`'s ADR-writing behavior.
 
 ## When to reach for it
 
-The skill is available to the agent when a term is disputed or newly settled. Invoke `/domain-modeling` explicitly when terminology is the main task or when automatic selection misses it. Pstack-codex `shape-work` uses it during product discovery. `to-spec` uses existing glossary terms and updates a newly settled term before publication.
+Invoke [Maintain Glossary](../../skills/maintain-glossary/SKILL.md) when terminology is the main task. Planning Mode and pstack-codex `shape-work` call it when a term needs clarification or has been settled. `to-spec` uses existing glossary terms and updates a newly settled term before publication.
 
 Setup does not create a glossary. The first agreed term does. Existing `GLOSSARY.md` files keep their structure.
 

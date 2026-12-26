@@ -1,0 +1,6 @@
+interface:
+  display_name: "Planning Mode"
+  short_description: "Explore a product or plan delivery from the current state"
+  default_prompt: "Use $planning-mode. Start from my goal or existing planning artifact and stop at the planning outcome I request."
+policy:
+  allow_implicit_invocation: false

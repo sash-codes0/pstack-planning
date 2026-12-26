@@ -3,7 +3,7 @@
 ## Review state
 
 - Source: [mattpocock/skills](https://github.com/mattpocock/skills), branch `main`.
-- Scope: the six shipped skills and their upstream supporting material. The local `setup-planning-tracker` replaces upstream `setup-matt-pocock-skills`. Classify other upstream changes for scope without auditing their implementation.
+- Scope: the six upstream-derived skills and their supporting material. `planning-mode` is local. Upstream `domain-modeling` maps to local `maintain-glossary`. The local `setup-planning-tracker` replaces upstream `setup-matt-pocock-skills`. Classify other upstream changes for scope without auditing their implementation.
 - Reviewed through: `688f28b1fffc493a91d0d92f4a41ec1a8a853194`.
 - Reviewed on: 2026-12-26.
 - Initial fork revision: `49dd158d1076134a641b33efb035946536778336`.
@@ -12,7 +12,7 @@ The reviewed-through revision is the starting point for the next review. It reco
 
 ## Current adaptation decisions
 
-Keep the six-skill planning scope, deliberate tracker selection, separate linked product spec and execution plan, and glossary maintenance without ADR creation. pstack-codex owns architecture, program design, and vertical slices. See [the adaptation rationale](./README.md#why-this-fork-differs-from-upstream) and [repository scope](./SCOPE.md).
+Keep the explicit Planning Mode router and six supporting procedures, deliberate tracker selection, separate linked product spec and execution plan, and glossary maintenance without ADR creation. pstack-codex owns architecture, program design, and vertical slices. See [the adaptation rationale](./README.md#why-this-fork-differs-from-upstream) and [repository scope](./SCOPE.md).
 
 The local `to-tickets` refinement in version `0.3.3` makes current and deferred work explicit, links shared rules to parent sections, and checks substantive handoffs with a fresh reader. Allocation gaps return to pstack-codex `plan-work`; ticket publication does not redesign the plan or add user approval steps.
 

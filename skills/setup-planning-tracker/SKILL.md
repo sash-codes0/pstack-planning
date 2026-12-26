@@ -38,4 +38,4 @@ The product spec links to the execution plan URL, and the execution plan links b
 
 For Linear, include the Linear issue identifier in the branch or pull request title when the client approved the GitHub integration. For GitHub Issues, link the pull request to the GitHub issue. A merged pull request does not prove deployment or production verification.
 
-Offer a root `GLOSSARY-MAP.md` only when exploration finds several bounded contexts with distinct domain languages. Multiple packages alone do not justify separate glossaries. See [bounded contexts](https://martinfowler.com/bliki/BoundedContext.html). Preserve the current layout unless the user requests the split; **domain-modeling** maintains the agreed terms.
+Offer a root `GLOSSARY-MAP.md` only when exploration finds several bounded contexts with distinct domain languages. Multiple packages alone do not justify separate glossaries. See [bounded contexts](https://martinfowler.com/bliki/BoundedContext.html). Preserve the current layout unless the user requests the split; [Maintain Glossary](../maintain-glossary/SKILL.md) maintains the agreed terms.

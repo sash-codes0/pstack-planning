@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: Publish implementation tickets for the vertical slices in a pstack execution plan. Each ticket links to the product spec and execution plan.
+description: Draft or publish implementation tickets for the vertical slices in a settled pstack execution plan.
 disable-model-invocation: true
 ---
 
@@ -8,13 +8,13 @@ disable-model-invocation: true
 
 Turn a settled pstack execution plan into implementation tickets. This skill does not create the product spec or execution plan, and it does not redesign either one.
 
-Read the configured tracker in `docs/agents/planning-tracker.md`, the execution plan, and its linked product spec. Stop when either link is missing or inaccessible. Restore the two-way links before creating tickets.
+Read the execution plan and its product spec. For a draft, use the available artifacts and identify any missing inputs or links. Before publishing, read the tracker configuration in `docs/agents/planning-tracker.md` and confirm the spec and plan are accessible and link to each other.
 
 ## Process
 
 1. Find the execution plan's vertical slices. Keep their sequence and real dependencies unless new evidence makes the plan incorrect.
 2. Draft one implementation issue per meaningful slice. Name the work delivered now, nearby work left to other tickets, shared rules, acceptance evidence, and the blockers that actually prevent it from starting.
-3. When the requested granularity is uncertain, resolve it with the user. Otherwise, publish the tickets without an extra approval step. Do not split work merely to create more tickets.
+3. Follow the plan’s slice boundaries. If changing the granularity would materially change scope or ownership, return that gap to Plan Work. Do not split work merely to create more tickets. For a draft, return the issues in the requested destination. Continue to publication only when authorized.
 4. Publish tickets in dependency order. Reuse existing issues for their matching slices when resuming. Use the parent and blocking modes in `docs/agents/planning-tracker.md`. For `body`, record clear links in the issue description.
 5. Link every ticket directly to both the product spec and execution plan, using each issue's title and URL. Make the execution plan the ticket's parent when the configured parent mode is `native`.
 6. Re-read the published bodies and check them against the final drafts. Check that every link resolves, each parent relation is correct, and each listed blocker exists. Complete the handoff check below for substantive multi-ticket work.

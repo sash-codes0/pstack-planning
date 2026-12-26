@@ -1,0 +1,6 @@
+interface:
+  display_name: "Maintain Glossary"
+  short_description: "Record agreed domain terms in the project glossary"
+  default_prompt: "Use $maintain-glossary to review the terms in this scope."
+policy:
+  allow_implicit_invocation: false
