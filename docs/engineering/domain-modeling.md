@@ -19,3 +19,7 @@ Repositories using the old glossary names `CONTEXT.md` / `CONTEXT-MAP.md` can re
 - A settled term appears in `GLOSSARY.md` during the discussion.
 - An unresolved term remains a question rather than a confident definition.
 - The glossary stays short and does not become a second spec or decision log.
+
+## Several domain languages
+
+Start with one `GLOSSARY.md`. Use a root `GLOSSARY-MAP.md` when several bounded contexts need their own language, such as two valid meanings of the same word. Count domain contexts, not packages. Keep each definition short, bold references to other glossary terms, and explain their relationship in the sentence. Qualify generic nouns when their meanings collide inside one context.

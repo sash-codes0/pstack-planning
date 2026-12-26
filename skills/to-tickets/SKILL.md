@@ -16,7 +16,7 @@ Read the configured tracker in `docs/agents/planning-tracker.md`, the execution 
 2. Draft one implementation issue per meaningful slice. Name the work delivered now, nearby work left to other tickets, shared rules, acceptance evidence, and the blockers that actually prevent it from starting.
 3. When the requested granularity is uncertain, resolve it with the user. Otherwise, publish the tickets without an extra approval step. Do not split work merely to create more tickets.
 4. Publish tickets in dependency order. Reuse existing issues for their matching slices when resuming. Use the parent and blocking modes in `docs/agents/planning-tracker.md`. For `body`, record clear links in the issue description.
-5. Link every ticket directly to both the product spec and execution plan. Make the execution plan the ticket's parent when the configured parent mode is `native`.
+5. Link every ticket directly to both the product spec and execution plan, using each issue's title and URL. Make the execution plan the ticket's parent when the configured parent mode is `native`.
 6. Re-read the published bodies and check them against the final drafts. Check that every link resolves, each parent relation is correct, and each listed blocker exists. Complete the handoff check below for substantive multi-ticket work.
 
 Use vertical slices that deliver observable behavior. A prerequisite that only enables the next slice is acceptable when the next slice consumes it. Do not prescribe an expand-and-contract compatibility period. Follow pstack-codex's clean-break migration rule when a migration is required.
@@ -40,11 +40,11 @@ Use this shape when the configured tracker does not provide fields for the same 
 ```markdown
 ## Product spec
 
-<URL>
+<Product spec title and URL>
 
 ## Execution plan
 
-<URL>
+<Execution plan title and URL>
 
 ## Outcome
 
