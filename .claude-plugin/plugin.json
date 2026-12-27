@@ -1,12 +1,12 @@
 {
   "name": "pstack-planning",
-  "version": "0.3.4",
+  "version": "0.4.0",
   "description": "Planning and domain language for pstack-codex: product discovery, specs, execution-plan handoff, and tickets.",
   "author": {
     "name": "pstack-codex contributors"
   },
-  "homepage": "https://github.com/smartobc-stephen/pstack-planning",
-  "repository": "https://github.com/smartobc-stephen/pstack-planning",
+  "homepage": "https://github.com/sash-codes0/pstack-planning",
+  "repository": "https://github.com/sash-codes0/pstack-planning",
   "license": "MIT",
   "keywords": [
     "planning",
@@ -16,7 +16,8 @@
     "github-issues"
   ],
   "skills": [
-    "./skills/domain-modeling",
+    "./skills/maintain-glossary",
+    "./skills/planning-mode",
     "./skills/grill-with-docs",
     "./skills/setup-planning-tracker",
     "./skills/to-spec",

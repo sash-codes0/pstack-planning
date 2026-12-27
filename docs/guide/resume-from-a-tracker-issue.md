@@ -1,27 +1,47 @@
 # Resume from a tracker issue
 
-Open a session in the code repository. Give the agent the issue URL and say what result you need. Use the tracker selected in `docs/agents/planning-tracker.md`. If you cannot open a link, check access through the configured tracker before treating the record as missing.
+Open a session in the code repository and give [Planning Mode](../../skills/planning-mode/SKILL.md) the artifact URL, the outcome you need, and where to stop. Read `docs/agents/planning-tracker.md` for the selected tracker. If access fails, establish that limitation before treating a record as missing. The [tutorial](./README.md) shows how these artifacts develop over several sessions.
 
-## Resume a Wayfinder decision
+## Continue a product decision
 
-> Use `pstack-planning:wayfinder`. Resume from the map and decision issue at these URLs. Establish whether the cashier can distinguish pending confirmation from a lost connection. Draft the decision and its effect on the map in chat.
+```text
+Use $pstack-planning:planning-mode. Resume receipt recovery from <map URL>
+and <decision URL>. Read their evidence and decide whether the pending
+state gives the cashier enough information to continue safely. Draft the
+resolution, its effects on the map, and the next open question in chat.
+```
 
-Check that the result names the evidence, remaining uncertainty, and any decision that depends on the answer. If you authorize tracker updates, Wayfinder records the resolution in the existing decision issue and updates the map.
+[Wayfinder](../../skills/wayfinder/SKILL.md) carries the map and its decisions across sessions. Check that the result records evidence, uncertainty, the decision, and any questions that depend on it. Request tracker updates explicitly when you want to persist the resolution.
 
-## Plan from an accepted product spec
+## Plan delivery of an accepted scope
 
-> Use `pstack-codex:plan-work`. Read the accepted receipt recovery spec at this URL. Draft the execution plan in chat. Carry forward the agreed behavior and evidence. Raise any technical decision that needs input before sequencing the work.
+```text
+Use $pstack-planning:planning-mode. Read the accepted receipt recovery spec
+at <spec URL> and its linked map. Plan delivery of confirmed receipt recovery
+and pending display. Leave the independent manager reprinting question in
+the map. Draft the execution plan in chat with ownership, failures, slices,
+and verification. Stop after the plan.
+```
 
-Check that the plan refers to the spec and shows what each slice delivers and how to verify it. If a plan issue already exists, give the agent its URL too. When you authorize publication, check that the spec and plan link to each other by URL.
+The [Plan delivery](../../skills/planning-mode/playbooks/plan-delivery.md) playbook carries forward the settled behavior. Supply an existing plan URL when one exists so the session can reuse its decisions and update the affected scope.
 
-## Draft the remaining implementation issues
+## Complete an implementation handoff
 
-> Use `pstack-codex:plan-work`. Read the execution plan at this URL, its linked spec, and any existing implementation issues. Draft the missing slice issues in chat and identify any gaps in ownership or acceptance criteria.
+```text
+Use $pstack-planning:planning-mode. Read <plan URL>, its linked spec, and the
+existing implementation tickets. Draft the missing tickets, reuse tickets
+that already cover a slice, and identify gaps in ownership or acceptance
+checks. Keep the proposed updates in chat.
+```
 
-Use [`to-tickets`](../engineering/to-tickets.md) directly when you only need issue publication from a settled plan. Reuse issues that already cover a slice. Each implementation issue links directly to the spec and plan. Record dependencies that actually prevent a slice from starting.
+Check that each ticket defines its current work, related deferred work, proof, and actual blockers. Use [To Tickets](../../skills/to-tickets/SKILL.md) with an explicit publication request when the plan is settled and you want tracker issues. Every published ticket links directly to the spec and execution plan.
 
-## Hand off one slice for implementation
+## Implement one ticket
 
-> Use Engineering Mode. Implement the slice at this issue URL. Read its linked spec and plan, then verify the behavior against the issue's acceptance checks. Stop after local verification.
+```text
+Use $pstack-codex:engineering-mode to implement <ticket URL>. Read its linked
+spec and execution plan, preserve its scope, and verify behavior through
+the acceptance checks. Stop after local verification.
+```
 
-For PR delivery, link the PR to the slice issue and record the verification evidence in the PR. If the issue requires production verification, keep that check open until you have production evidence.
+This starts the companion [Engineering Mode](https://github.com/sash-codes0/pstack-codex/blob/main/skills/engineering-mode/SKILL.md) implementation workflow. If you request PR delivery, link the PR to the ticket and include accessible verification evidence. Keep any required production check open until production evidence exists.

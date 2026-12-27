@@ -1,15 +1,16 @@
 # pstack-planning
 
-`pstack-planning` is a planning add-on for pstack-codex. It adds tracker setup, records for discovery across sessions, and publishing procedures for specs and implementation tickets.
+`pstack-planning` is a planning add-on for pstack-codex. Planning Mode routes product discovery and delivery planning, with durable decision records and optional tracker publication.
 
-The repository is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). It retains upstream Git ancestry so you can compare later changes. The fork contains the six focused skills listed below.
+The repository is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). It retains upstream Git ancestry so you can compare later changes. The fork ships Planning Mode and six supporting skills.
 
 Start with the [planning guide](./docs/guide/README.md) to plan a change, choose a workflow, or resume from a tracker issue.
 
 ## Shipped skills
 
+- [`/planning-mode`](./skills/planning-mode/SKILL.md): explore a product or plan delivery from the current state.
 - [`/setup-planning-tracker`](./skills/setup-planning-tracker/SKILL.md): configure Linear or GitHub Issues for one code repository.
-- [`/domain-modeling`](./skills/domain-modeling/SKILL.md): settle domain terms and maintain `GLOSSARY.md` as they are agreed.
+- [`/maintain-glossary`](./skills/maintain-glossary/SKILL.md): settle domain terms and maintain `GLOSSARY.md` as they are agreed.
 - [`/grill-with-docs`](./skills/grill-with-docs/SKILL.md): enter pstack-codex `shape-work` directly for a product interview.
 - [`/wayfinder`](./skills/wayfinder/SKILL.md): organize a long, uncertain product effort as a map and decision issues.
 - [`/to-spec`](./skills/to-spec/SKILL.md): publish a product spec.
@@ -17,10 +18,10 @@ Start with the [planning guide](./docs/guide/README.md) to plan a change, choose
 
 ## Use it with pstack-codex
 
-1. Install pstack-codex and this add-on.
-2. Run `/setup-planning-tracker` once in each code repository. Choose Linear when the client permits the Linear GitHub integration. Choose GitHub Issues when the client does not permit it or will not grant access.
-3. Start with pstack-codex `plan-work`. Give it the goal or an existing spec or plan URL, and say which artifacts you need. It uses `shape-work` for unresolved product decisions and `wayfinder` when discovery needs several sessions.
-4. For a durable handoff, `plan-work` uses `to-spec` when a product spec is needed, records the execution plan separately, and uses `to-tickets` when the request includes slice issues. The spec and plan link both ways. Each ticket links directly to both.
+1. Install [pstack-codex](https://github.com/sash-codes0/pstack-codex) version 0.3.0 or later and this add-on.
+2. If you want tracker-backed work, run `/setup-planning-tracker` in the code repository. Choose Linear when the client permits its GitHub integration and grants access. Otherwise choose GitHub Issues.
+3. Invoke [Planning Mode](./skills/planning-mode/SKILL.md) with a goal or a link to your map, spec, or plan. Say what you want back and where to stop. It routes to [Explore a Product](./skills/planning-mode/playbooks/explore-a-product.md) or [Plan Delivery](./skills/planning-mode/playbooks/plan-delivery.md).
+4. For delivery planning, Planning Mode uses pstack-codex `plan-work`. For authorized publication, it uses `to-spec` for the product spec and `to-tickets` for slice issues when requested. The spec and plan link both ways. Each ticket links directly to both.
 
 The product spec explains what the product must do. The pstack execution plan records the applicable system architecture, program design, and vertical slices. Neither artifact replaces the other.
 
@@ -28,9 +29,9 @@ The product spec explains what the product must do. The pstack execution plan re
 
 This fork adapts the upstream discovery and publishing procedures to pstack-codex planning. Use the individual publishing commands when you only need one artifact.
 
-`domain-modeling` maintains the glossary as terms are settled. `shape-work` uses it when terminology needs clarification. Decisions and their reasons stay in the active discussion or issue.
+`maintain-glossary` maintains the glossary as terms are settled. `shape-work` uses it when terminology needs clarification. Decisions and their reasons stay in the active discussion or issue.
 
-`wayfinder` still maps long, uncertain work. It no longer depends on the rest of the upstream workflow or forces a one-ticket session rule. It ends with a product spec.
+`wayfinder` records decisions, evidence, and open questions across sessions. An agreed scope can move into a product spec and execution plan while the wider map remains open.
 
 `to-spec` now publishes only the product spec. A separate pstack execution plan holds the technical design and vertical slices. Keeping them apart lets product decisions stay readable while the plan changes with code evidence.
 
@@ -49,13 +50,13 @@ Both trackers use the same artifact contract. A product spec issue and an execut
 For Claude Code, run:
 
 ```text
-/plugin install pstack-planning --marketplace smartobc-stephen/pstack-planning
+/plugin install pstack-planning --marketplace sash-codes0/pstack-planning
 ```
 
 For Codex, add this repository as a marketplace, then install the plugin:
 
 ```bash
-codex plugin marketplace add smartobc-stephen/pstack-planning
+codex plugin marketplace add sash-codes0/pstack-planning
 codex plugin add pstack-planning@pstack-planning
 ```
 
@@ -68,13 +69,13 @@ codex mcp login linear
 
 GitHub Issues uses `gh` instead. The setup skill checks access to the selected tracker before it writes the repository configuration.
 
-The root `plugin.json` is the portable Codex manifest. Codex discovers the six folders directly under `skills/`. Claude Code uses `.claude-plugin/plugin.json` to install the same folders.
+The root `plugin.json` is the portable Codex manifest. Codex discovers the seven folders directly under `skills/`. Claude Code uses `.claude-plugin/plugin.json` to install the same folders.
 
 ## Updating from upstream
 
 1. Read the reviewed-through SHA, scope, and outstanding decisions in [UPSTREAM.md](./UPSTREAM.md), then run `git fetch upstream`.
 2. List commits with `git log --reverse <reviewed-sha>..upstream/main`. Inspect relevant patches with `git show <sha>` before comparing final files. An endpoint diff alone can hide changes later reverted.
-3. Compare local `skills/<name>/` with upstream `skills/engineering/<name>/`. The local `setup-planning-tracker` replaces upstream `setup-matt-pocock-skills`. Record each commit's disposition as adopted, already covered, excluded, or deferred, with its reason. Group commits when they share a decision.
+3. Compare local `skills/<name>/` with upstream `skills/engineering/<name>/`. The local `setup-planning-tracker` replaces upstream `setup-matt-pocock-skills`, and `maintain-glossary` adapts upstream `domain-modeling`. Record each commit's disposition as adopted, already covered, excluded, or deferred, with its reason. Group commits when they share a decision.
 4. Apply accepted changes and verify the affected behavior. For shipped changes, bump the plugin versions and validate both plugin formats as required by `CLAUDE.md`. A review that changes only its documentation needs documentation checks, without a plugin release or runtime tests.
 5. Advance the reviewed-through SHA only after every commit has a disposition within scope. Record the review date and outcome, even when nothing is adopted. Keep deferred items visible with their source revisions and revisit conditions.
 6. Check links and the diff, then commit the review record with any adopted changes. Push only when authorized.

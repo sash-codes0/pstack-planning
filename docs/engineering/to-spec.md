@@ -4,11 +4,11 @@
 
 `to-spec` publishes one product spec issue from decisions already settled in the discussion or a completed wayfinder map. It describes what the product must do and how success is shown.
 
-The product spec uses established terms from `GLOSSARY.md`. If a settled decision adds a term, `domain-modeling` records it before publication. The product spec remains separate from the pstack execution plan; the two issues link to each other by URL when an execution plan exists.
+The product spec uses established terms from `GLOSSARY.md`. If a settled decision adds a term, [Maintain Glossary](./maintain-glossary.md) records it before publication. The product spec remains separate from the pstack execution plan; the two issues link to each other by URL when an execution plan exists.
 
 ## When to reach for it
 
-Run `/to-spec` when you only need to publish a product spec from settled decisions. For a wider handoff, start with pstack-codex `plan-work` and say which artifacts you need.
+Run `/to-spec` when you only need to publish a product spec from settled decisions. For a wider handoff, start with [Planning Mode](../../skills/planning-mode/SKILL.md) and say which artifacts you need.
 
 Run `/setup-planning-tracker` first. `to-spec` uses the selected tracker to publish the issue.
 

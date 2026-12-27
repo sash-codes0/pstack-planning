@@ -1,14 +1,14 @@
 ---
 name: to-spec
-description: Publish a settled product spec to the configured tracker and link it to a separate pstack execution plan when the work needs one.
+description: Draft or publish a settled product spec and link a separate pstack execution plan when one exists.
 disable-model-invocation: true
 ---
 
 # To Spec
 
-Turn settled product decisions into one product spec issue. If a material product question is still open, return it to the caller for **shape-work** or the relevant Wayfinder decision issue.
+Turn settled product decisions into one product spec. Draft it in the requested destination and publish only when authorized. If a material product question is still open, return it to the caller for **shape-work** or the relevant Wayfinder decision issue.
 
-Read `docs/agents/planning-tracker.md` before publishing. It names the tracker and the checked relation modes. Inspect the available tracker tools before each write. Use established terms from `GLOSSARY.md` when it exists. If an accepted decision settles a new term, use `domain-modeling` to update the glossary before publishing.
+Read `docs/agents/planning-tracker.md` before publishing. It names the tracker and the checked relation modes. Inspect the available tracker tools before each write. Use established terms from `GLOSSARY.md` when it exists. If an accepted decision settles a new term, use [Maintain Glossary](../maintain-glossary/SKILL.md) to update the glossary before publishing.
 
 ## Product spec
 
@@ -30,4 +30,4 @@ Do not put system architecture, program design, source paths, or slice order in 
 3. Return the spec URL and accepted decisions to the caller. An execution plan belongs to pstack-codex **plan-work**.
 4. Keep the product spec and the execution plan as separate issues. Do not copy either issue into another tracker.
 
-Small, fully settled work can remain in chat. Publish a product spec when the work needs a durable shared record or must hand off to a later planning or implementation session.
+A draft can remain in chat for review or handoff. Use the configured tracker when the user authorizes publishing a durable shared record.

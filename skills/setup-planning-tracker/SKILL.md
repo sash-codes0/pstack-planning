@@ -23,7 +23,7 @@ Run this skill again to refresh configuration, migrate a legacy glossary, or mak
 
 ## Legacy glossaries
 
-If `CONTEXT.md` or `CONTEXT-MAP.md` contains a legacy domain glossary, offer to `git mv` it to `GLOSSARY.md` or `GLOSSARY-MAP.md` and update existing references, including those in the map and `docs/agents/domain.md` when present. Do not rename general project context documents or create new domain instruction files. If the destination exists, preserve both files and ask how to reconcile them.
+If `CONTEXT.md` or `CONTEXT-MAP.md` contains a legacy domain glossary, offer to `git mv` it to `GLOSSARY.md` or `GLOSSARY-MAP.md` and update existing references, including those in the map and `docs/agents/domain.md` when present. If `CLAUDE.md` links to a general agent-context file, preserve that file's name. Do not rename general project context documents or create new domain instruction files. If the destination exists, preserve both files and ask how to reconcile them.
 
 ## Artifact contract
 
@@ -37,3 +37,5 @@ The configuration supports the same artifacts in both trackers:
 The product spec links to the execution plan URL, and the execution plan links back to the product spec URL. Every implementation issue links directly to both. Use a native parent or blocking relation when the tracker supports it, and clear issue-body links when it does not.
 
 For Linear, include the Linear issue identifier in the branch or pull request title when the client approved the GitHub integration. For GitHub Issues, link the pull request to the GitHub issue. A merged pull request does not prove deployment or production verification.
+
+Offer a root `GLOSSARY-MAP.md` only when exploration finds several bounded contexts with distinct domain languages. Multiple packages alone do not justify separate glossaries. See [bounded contexts](https://martinfowler.com/bliki/BoundedContext.html). Preserve the current layout unless the user requests the split; [Maintain Glossary](../maintain-glossary/SKILL.md) maintains the agreed terms.

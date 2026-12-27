@@ -1,19 +1,17 @@
 # Choose the right route
 
-Start with `pstack-codex:plan-work` for a planning request. State what is known, what is undecided, and where the session should stop. A single symptom can lead to different work depending on what you already know.
+Use [Planning Mode](../../skills/planning-mode/SKILL.md) as the front door for software design and planning. Give the goal, existing evidence, constraints, and desired stopping point. The [tutorial](./README.md) follows one receipt recovery effort through discovery and a delivery handoff.
 
-| Starting point | Ask for | What the agent uses |
+| Starting point | Ask for | Procedure that fits |
 | --- | --- | --- |
-| You only know the POS loses its connection before confirmation appears. | Establish what happens today and show the evidence. | Read-only investigation. Use `how` for subsystem behavior or `why` for the reason behind a past decision. |
-| The cashier's reconnect experience is an open product decision. | Compare the viable experiences and help settle the acceptance criteria. | `shape-work`. Use [`grill-with-docs`](../engineering/grill-with-docs.md) if you want to enter the interview directly. |
-| Trying two recovery interactions could tell you which one gives the cashier enough information. | Build a small comparison and show what a cashier can see and do with each option. | Prototype. An observation from the comparison informs the product decision. |
-| The spec settles the experience, and the code needs a decision about who owns receipt confirmation. | Design the recovery path and record the decision in the execution plan. | `architect`. `plan-work` carries the product outcome into the design. |
-| The accepted spec requires recovery after reconnect, but a confirmed receipt fails to appear. | Reproduce the failure, prove its cause, and verify the fix on the same POS flow. | Engineering Mode's Bug Fix playbook, when you request implementation and invoke Engineering Mode. |
+| You have a broad product goal and several open decisions. | Explore the goal and maintain what remains across sessions. | [Explore a product](../../skills/planning-mode/playbooks/explore-a-product.md), with [Wayfinder](../../skills/wayfinder/SKILL.md) for the durable map. |
+| A product choice needs discussion. | Compare viable experiences and settle observable acceptance checks. | [Shape Work](https://github.com/sash-codes0/pstack-codex/blob/main/skills/shape-work/SKILL.md) when it helps answer the question. |
+| Your description needs better concepts or a stronger investigation prompt. | Surface domain and neighboring-field vocabulary, or improve the inquiry and evidence target. | [Reframe](https://github.com/sash-codes0/pstack-codex/blob/main/skills/reframe/SKILL.md) or [Sharpen](https://github.com/sash-codes0/pstack-codex/blob/main/skills/sharpen/SKILL.md). |
+| An experiment can settle a decision. | Try a focused alternative and record the observations and limits. | [Prototype](https://github.com/sash-codes0/pstack-codex/blob/main/skills/engineering-mode/playbooks/prototype.md) in scratch space. |
+| The product scope is settled and needs an implementation handoff. | Design the change, order verifiable slices, and prepare the requested artifacts. | [Plan delivery](../../skills/planning-mode/playbooks/plan-delivery.md), using [Architect](https://github.com/sash-codes0/pstack-codex/blob/main/skills/architect/SKILL.md) and [Sequence Implementation](https://github.com/sash-codes0/pstack-codex/blob/5b4a544d685392a62efcab000b861b6199bf7c3e/skills/sequence-implementation/SKILL.md) as needed. |
+| You need to understand existing behavior or a historical decision. | Explain the subsystem or trace the decision using evidence. | Companion pstack-codex [How](https://github.com/sash-codes0/pstack-codex/blob/main/skills/how/SKILL.md) or [Why](https://github.com/sash-codes0/pstack-codex/blob/main/skills/why/SKILL.md). |
+| Accepted behavior fails and you want a fix. | Reproduce the failure, prove its cause, and verify the fix. | Explicitly invoke [Engineering Mode](https://github.com/sash-codes0/pstack-codex/blob/main/skills/engineering-mode/SKILL.md) for its [Bug Fix playbook](https://github.com/sash-codes0/pstack-codex/blob/main/skills/engineering-mode/playbooks/bug-fix.md). |
 
-## Keep open decisions across sessions
+A settled scope can enter delivery planning while independent questions remain open in its map. Name the scope, its exclusions, and the evidence that makes it ready. Use [Maintain Glossary](../../skills/maintain-glossary/SKILL.md) for agreed terms needed across these artifacts.
 
-Use [`wayfinder`](../engineering/wayfinder.md) when the work needs several sessions to settle decisions about scope or behavior. Start a map with the intended outcome and the decisions you can name now. Give each decision issue one question. Use `shape-work` to resolve the question, then record its outcome and effects in the decision issue.
-
-If discovery exposes a disputed term, use [`domain-modeling`](../engineering/domain-modeling.md) to clarify it. After the term is agreed, record its meaning in `GLOSSARY.md`. Keep the product decision and its reason in the conversation or issue.
-
-When you have an accepted decision, spec, or plan, [resume from the existing issue](./resume-from-a-tracker-issue.md).
+Existing maps, specs, plans, and tickets are useful starting points. Give their URLs when [resuming](./resume-from-a-tracker-issue.md). State whether you want a draft or publication in the configured tracker.
